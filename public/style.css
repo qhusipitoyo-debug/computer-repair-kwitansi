@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; color: #222; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 20px; }
+header .logo { display: block; margin: 0 auto 10px; max-width: 140px; height: auto; }
+header h1 { margin: 0; font-size: 28px; }
+.subtitle { margin: 6px 0 0; color: #666; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+.card h2 { margin-top: 0; font-size: 20px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: bold; }
+.grid .full { grid-column: 1 / -1; }
+input { padding: 9px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+.actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+button { padding: 10px 16px; border: none; border-radius: 6px; background: #1a73e8; color: #fff; font-size: 14px; cursor: pointer; }
+button:hover { opacity: 0.92; }
+button.secondary { background: #777; }
+button.danger { background: #c62828; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.empty { color: #888; text-align: center; }
+.receipt-item { border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #fafafa; }
+.receipt-item .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.receipt-item .no { font-weight: bold; }
+.receipt-item .amount { font-weight: bold; color: #1a73e8; }
+.receipt-item .meta { margin-top: 6px; font-size: 13px; color: #555; }
+.receipt-item .actions { margin-top: 8px; }
+
+/* Modal */
+#invoiceModal { position: fixed; inset: 0; z-index: 100; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.modal-content { position: fixed; inset: 0; z-index: 101; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 24px 12px 40px; }
+.invoice-paper { background: #fff; width: 560px; max-width: calc(100% - 32px); margin: 0 auto; padding: 16px 18px 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); color: #000; border: 1px solid #bbb; font-size: 13px; }
+@media screen {
+  .invoice-paper { max-width: calc(100% - 32px); }
+}
+.inv-head { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; border-bottom: 2px double #222; padding-bottom: 8px; margin-bottom: 10px; }
+.inv-logo { max-width: 120px; max-height: 105px; width: auto; height: auto; }
+.inv-brand { text-align: center; }
+.inv-company { font-size: 12px; font-weight: bold; letter-spacing: 0.5px; }
+.inv-address { font-size: 10px; line-height: 1.3; margin: 2px 0 4px; color: #222; }
+.inv-title { font-size: 22px; font-weight: bold; letter-spacing: 4px; margin: 2px 0; }
+.inv-sub { font-size: 10px; letter-spacing: 3px; color: #444; }
+.inv-no { font-size: 12px; font-weight: bold; white-space: nowrap; align-self: start; }
+.inv-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.inv-table td { padding: 6px 4px; vertical-align: top; font-size: 12.5px; }
+.inv-table .lbl { width: 140px; font-weight: bold; }
+.inv-table .lbl small { font-weight: normal; color: #555; font-size: 10px; }
+.inv-table .sep { width: 12px; }
+.inv-table .val { border-bottom: 1px dotted #888; }
+.terbilang { font-style: italic; font-weight: bold; background: #f6f6f6; padding: 4px 8px; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; display: inline-block; min-width: 60%; font-size: 12px; }
+.inv-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; gap: 10px; }
+.inv-amount-box { border: 2px solid #222; padding: 6px 10px; min-width: 150px; }
+.inv-amount-box .label { font-size: 11px; color: #444; }
+.inv-amount-box .value { font-size: 16px; font-weight: bold; margin-top: 2px; }
+.inv-sign { text-align: center; min-width: 170px; font-size: 12px; }
+.inv-sign .date { margin-bottom: 34px; }
+.inv-sign .sign-line { border-top: 1px solid #222; padding-top: 4px; }
+.inv-actions-screen { margin-top: 14px; display: flex; gap: 10px; }
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .inv-head { grid-template-columns: 1fr; text-align: center; }
+  .inv-no { text-align: center; }
+  .inv-footer { flex-direction: column; align-items: stretch; }
+}
+
+@media print {
+  /* Setengah A4 (2 kuitansi per lembar A4 portrait) */
+  @page { size: A4 portrait; margin: 6mm; }
+  body { background: #fff; margin: 0; }
+  body.printing-invoice * { visibility: hidden; }
+  body.printing-invoice #invoiceModal,
+  body.printing-invoice #invoiceModal * { visibility: visible; }
+  body.printing-invoice #invoiceModal { position: static; }
+  body.printing-invoice .modal-backdrop { display: none; }
+  body.printing-invoice .modal-content { position: static; padding: 0; overflow: visible; display: block; }
+  body.printing-invoice .invoice-paper {
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px dashed #999;
+    width: 180mm;
+    max-width: 100%;
+    height: 136mm; /* setengah A4, lebih kecil */
+    max-height: 128mm;
+    padding: 4mm 5mm;
+    margin: 0 auto 3mm auto;
+    overflow: hidden;
+    page-break-inside: avoid;
+    font-size: 11px;
+  }
+  body.printing-invoice .no-print, body.printing-invoice .inv-actions-screen { display: none !important; }
+  body.printing-invoice .inv-logo { max-width: 90px; max-height: 80px; }
+  body.printing-invoice .inv-title { font-size: 18px; letter-spacing: 3px; }
+  body.printing-invoice .inv-company { font-size: 10px; }
+  body.printing-invoice .inv-address { font-size: 8.5px; margin: 1px 0 2px; }
+  body.printing-invoice .inv-table td { padding: 3px 3px; font-size: 11px; }
+  body.printing-invoice .inv-amount-box { padding: 4px 8px; min-width: 150px; }
+  body.printing-invoice .inv-amount-box .value { font-size: 15px; }
+  body.printing-invoice .inv-footer { margin-top: 8px; }
+  body.printing-invoice .inv-sign .date { margin-bottom: 24px; }
+}

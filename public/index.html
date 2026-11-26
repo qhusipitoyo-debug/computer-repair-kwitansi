@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwitansi — Service Perbaikan Komputer & Printer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="/logo_kwitansi.jpg" alt="Logo Service Perbaikan Komputer" class="logo" />
+      <h1>Aplikasi Kwitansi</h1>
+      <p class="subtitle">Service Perbaikan Komputer &amp; Printer</p>
+    </header>
+
+    <section class="card">
+      <h2 id="formTitle">Tambah Kwitansi</h2>
+      <form id="receiptForm">
+        <div class="grid">
+          <label>
+            No. Kwitansi
+            <input type="text" id="number" placeholder="No. : ..." />
+          </label>
+          <label>
+            Sudah Terima Dari
+            <input type="text" id="receivedFrom" placeholder="Sudah terima dari" />
+          </label>
+          <label>
+            Banyaknya (Rp)
+            <input type="number" id="amount" placeholder="Banyaknya (Rp)" min="0" />
+          </label>
+          <label>
+            Untuk Pembayaran / In Payment Of
+            <input type="text" id="inPaymentOf" placeholder="Pembayaran Perbaikan" />
+          </label>
+          <label>
+            Tanggal
+            <input type="date" id="date" />
+          </label>
+          <label>
+            Jenis Perbaikan
+            <input type="text" id="jenis" placeholder="Jenis Perbaikan (cth: Perbaikan Motherboard)" />
+          </label>
+          <label>
+            Komputer / Printer
+            <input type="text" id="perangkat" placeholder="Komputer / Laptop / Printer" />
+          </label>
+          <label>
+            Gejala / Masalah
+            <input type="text" id="gejala" placeholder="Gejala / Masalah (cth: Tidak bisa menyala)" />
+          </label>
+          <label class="full">
+            Tempat Servis
+            <input type="text" id="tempat" placeholder="Tempat Servis (cth: Service Center Banjarmasin)" />
+          </label>
+          <label class="full">
+            Catatan
+            <input type="text" id="notes" placeholder="Catatan (cth: termasuk penggantian suku cadang)" />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submitBtn">Simpan</button>
+          <button type="button" id="cancelBtn" class="secondary" style="display:none;">Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Kwitansi</h2>
+      <div id="list" class="list">
+        <p class="empty">Belum ada kwitansi.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="invoiceModal" style="display:none;">
+    <div class="modal-backdrop" onclick="closeInvoice()"></div>
+    <div class="modal-content">
+      <div id="invoiceContent" class="invoice-paper"></div>
+      <div class="inv-actions-screen no-print">
+        <button type="button" id="printInvoiceBtn">🖨 Cetak / Simpan PDF</button>
+        <button type="button" id="closeInvoiceBtn" class="secondary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

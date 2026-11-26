@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mwrep0abc1defg",
+    "number": "02112026",
+    "receivedFrom": "Budi Santoso",
+    "amount": 450000,
+    "amountWords": "Empat ratus lima puluh ribu rupiah",
+    "inPaymentOf": "Pembayaran Perbaikan Komputer & Printer",
+    "date": "2026-11-20",
+    "notes": "Termasuk penggantian memori RAM 8GB",
+    "jenis": "Perbaikan Motherboard + Ganti RAM",
+    "perangkat": "PC Desktop",
+    "gejala": "Tidak bisa menyala / Power supply rusak",
+    "tempat": "Service Center Banjarmasin",
+    "createdAt": "2026-11-18T08:12:44.102Z",
+    "updatedAt": "2026-11-18T08:12:44.102Z"
+  },
+  {
+    "id": "mwrep0abc2defg",
+    "number": "02122026",
+    "receivedFrom": "Siti Aminah",
+    "amount": 275000,
+    "amountWords": "Dua ratus tujuh puluh lima ribu rupiah",
+    "inPaymentOf": "Pembayaran Perbaikan Komputer & Printer",
+    "date": "2026-11-22",
+    "notes": "",
+    "jenis": "Perbaikan Harddisk + Instalasi Windows",
+    "perangkat": "Laptop",
+    "gejala": "Harddisk penuh / Sering error saat boot",
+    "tempat": "Service Center Banjarmasin",
+    "createdAt": "2026-11-20T03:25:10.556Z",
+    "updatedAt": "2026-11-20T03:25:10.556Z"
+  },
+  {
+    "id": "mwrep0abc3defg",
+    "number": "02132026",
+    "receivedFrom": "Andi Wibowo",
+    "amount": 150000,
+    "amountWords": "Seratus lima puluh ribu rupiah",
+    "inPaymentOf": "Pembayaran Perbaikan Komputer & Printer",
+    "date": "2026-11-24",
+    "notes": "",
+    "jenis": "Perbaikan Printer + Ganti Tinta",
+    "perangkat": "Printer Laser",
+    "gejala": "Kertas tidak tercetak rata / Kendor",
+    "tempat": "Service Center Banjarmasin",
+    "createdAt": "2026-11-22T11:47:33.889Z",
+    "updatedAt": "2026-11-22T11:47:33.889Z"
+  }
+]
