@@ -148,7 +148,7 @@ function renderInvoice(r) {
   const tanggal = formatTanggal(r.date, r.tempat);
   invoiceContent.innerHTML = `
     <div class="inv-head">
-      <img src="/logo_kwitansi.jpg" alt="Logo" class="inv-logo" onerror="this.style.display='none'" />
+      <img src="/logo_komp.png" alt="Logo" class="inv-logo" onerror="this.style.display='none'" />
       <div class="inv-brand">
         <div class="inv-company">SERVICE CENTER</div>
         <div class="inv-address">Komplek Citra Banua Raya Blok A.19 Rt.08/Rw.05 Sekumpul Muhibbin Martapura<br>No. tlp 085705440423</div>

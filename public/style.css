@@ -29,30 +29,30 @@ button.danger { background: #c62828; }
 #invoiceModal { position: fixed; inset: 0; z-index: 100; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; }
 .modal-content { position: fixed; inset: 0; z-index: 101; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 24px 12px 40px; }
-.invoice-paper { background: #fff; width: 560px; max-width: calc(100% - 32px); margin: 0 auto; padding: 16px 18px 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); color: #000; border: 1px solid #bbb; font-size: 13px; }
+.invoice-paper { background: #fff; width: 560px; max-width: calc(100% - 32px); margin: 0 auto; padding: 16px 18px 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); color: #000; border: 1px solid #bbb; font-size: 14px; }
 @media screen {
   .invoice-paper { max-width: calc(100% - 32px); }
 }
-.inv-head { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; border-bottom: 2px double #222; padding-bottom: 8px; margin-bottom: 10px; }
-.inv-logo { max-width: 120px; max-height: 105px; width: auto; height: auto; }
+.inv-head { display: grid; grid-template-columns: 150px 1fr auto; gap: 10px; align-items: center; border-bottom: 2px double #222; padding-bottom: 8px; margin-bottom: 10px; }
+.inv-logo { display: block; max-width: 150px; max-height: 140px; width: auto; height: auto; }
 .inv-brand { text-align: center; }
-.inv-company { font-size: 12px; font-weight: bold; letter-spacing: 0.5px; }
-.inv-address { font-size: 10px; line-height: 1.3; margin: 2px 0 4px; color: #222; }
+.inv-company { font-size: 14px; font-weight: bold; letter-spacing: 0.5px; }
+.inv-address { font-size: 14px; line-height: 1.3; margin: 2px 0 4px; color: #222; }
 .inv-title { font-size: 22px; font-weight: bold; letter-spacing: 4px; margin: 2px 0; }
-.inv-sub { font-size: 10px; letter-spacing: 3px; color: #444; }
-.inv-no { font-size: 12px; font-weight: bold; white-space: nowrap; align-self: start; }
+.inv-sub { font-size: 14px; letter-spacing: 3px; color: #444; }
+.inv-no { font-size: 14px; font-weight: bold; white-space: nowrap; align-self: start; }
 .inv-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
-.inv-table td { padding: 6px 4px; vertical-align: top; font-size: 12.5px; }
+.inv-table td { padding: 6px 4px; vertical-align: top; font-size: 14px; }
 .inv-table .lbl { width: 140px; font-weight: bold; }
-.inv-table .lbl small { font-weight: normal; color: #555; font-size: 10px; }
+.inv-table .lbl small { font-weight: normal; color: #555; font-size: 14px; }
 .inv-table .sep { width: 12px; }
 .inv-table .val { border-bottom: 1px dotted #888; }
-.terbilang { font-style: italic; font-weight: bold; background: #f6f6f6; padding: 4px 8px; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; display: inline-block; min-width: 60%; font-size: 12px; }
+.terbilang { font-style: italic; font-weight: bold; background: #f6f6f6; padding: 4px 8px; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; display: inline-block; min-width: 60%; font-size: 14px; }
 .inv-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; gap: 10px; }
 .inv-amount-box { border: 2px solid #222; padding: 6px 10px; min-width: 150px; }
-.inv-amount-box .label { font-size: 11px; color: #444; }
+.inv-amount-box .label { font-size: 14px; color: #444; }
 .inv-amount-box .value { font-size: 16px; font-weight: bold; margin-top: 2px; }
-.inv-sign { text-align: center; min-width: 170px; font-size: 12px; }
+.inv-sign { text-align: center; min-width: 170px; font-size: 14px; }
 .inv-sign .date { margin-bottom: 34px; }
 .inv-sign .sign-line { border-top: 1px solid #222; padding-top: 4px; }
 .inv-actions-screen { margin-top: 14px; display: flex; gap: 10px; }
@@ -86,16 +86,31 @@ button.danger { background: #c62828; }
     margin: 0 auto 3mm auto;
     overflow: hidden;
     page-break-inside: avoid;
-    font-size: 11px;
+    font-size: 10pt; /* base nota */
   }
   body.printing-invoice .no-print, body.printing-invoice .inv-actions-screen { display: none !important; }
-  body.printing-invoice .inv-logo { max-width: 90px; max-height: 80px; }
-  body.printing-invoice .inv-title { font-size: 18px; letter-spacing: 3px; }
-  body.printing-invoice .inv-company { font-size: 10px; }
-  body.printing-invoice .inv-address { font-size: 8.5px; margin: 1px 0 2px; }
-  body.printing-invoice .inv-table td { padding: 3px 3px; font-size: 11px; }
+
+  /* Kop nota: nama toko 14-16pt bold */
+  body.printing-invoice .inv-head { grid-template-columns: 140px 1fr auto; }
+  body.printing-invoice .inv-logo { max-width: 140px; max-height: 120px; }
+  body.printing-invoice .inv-company { font-size: 15pt; font-weight: bold; }
+  body.printing-invoice .inv-title { font-size: 16pt; letter-spacing: 3px; }
+  body.printing-invoice .inv-sub { font-size: 9pt; letter-spacing: 3px; }
+
+  /* Alamat, kontak, nomor nota: 9-10pt */
+  body.printing-invoice .inv-address { font-size: 9pt; margin: 1px 0 2px; line-height: 1.25; }
+  body.printing-invoice .inv-no { font-size: 9.5pt; font-weight: bold; }
+
+  /* Header tabel & rincian kerusakan/sparepart: 9-10pt (label kecil 8pt) */
+  body.printing-invoice .inv-table td { padding: 2px 3px; font-size: 9.5pt; }
+  body.printing-invoice .inv-table .lbl small { font-size: 8pt; }
+  body.printing-invoice .terbilang { font-size: 9.5pt; }
+
+  /* Total biaya & tanda tangan: 10-11pt, angka total tebal */
   body.printing-invoice .inv-amount-box { padding: 4px 8px; min-width: 150px; }
-  body.printing-invoice .inv-amount-box .value { font-size: 15px; }
+  body.printing-invoice .inv-amount-box .label { font-size: 9pt; }
+  body.printing-invoice .inv-amount-box .value { font-size: 11pt; font-weight: bold; font-variant-numeric: tabular-nums; }
+  body.printing-invoice .inv-sign { font-size: 10pt; }
   body.printing-invoice .inv-footer { margin-top: 8px; }
   body.printing-invoice .inv-sign .date { margin-bottom: 24px; }
 }
